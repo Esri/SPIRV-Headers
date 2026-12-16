@@ -179,6 +179,8 @@ public class Spv {
         RoundingModeRTZ(4463),
         NonCoherentTileAttachmentReadQCOM(4489),
         TileShadingRateQCOM(4490),
+        SubgroupSizeHalfQCOM(4507),
+        SubgroupSizeFullQCOM(4508),
         EarlyAndLateFragmentTestsAMD(5017),
         StencilRefReplacingEXT(5027),
         CoalescingAMDX(5069),
@@ -214,6 +216,7 @@ public class Spv {
         ShadingRateInterlockOrderedEXT(5370),
         ShadingRateInterlockUnorderedEXT(5371),
         Shader64BitIndexingEXT(5427),
+        EarlyAndLateFragmentTestsEXT(5452),
         SharedLocalMemorySizeINTEL(5618),
         RoundingModeRTPINTEL(5620),
         RoundingModeRTNINTEL(5621),
@@ -378,6 +381,33 @@ public class Spv {
         R8ui(39),
         R64ui(40),
         R64i(41),
+        NV12QCOM(4510),
+        NV12YQCOM(4511),
+        NV12UVQCOM(4512),
+        P010QCOM(4513),
+        P010YQCOM(4514),
+        P010UVQCOM(4515),
+        TP10QCOM(4516),
+        TP10YQCOM(4517),
+        TP10UVQCOM(4518),
+        UNORM_MIPI10QCOM(4519),
+        UNORM_MIPI12QCOM(4520),
+        UNSIGNED_MIPI10QCOM(4521),
+        UNSIGNED_MIPI12QCOM(4522),
+        CompressedRGBAQCOM(4523),
+        CompressedRGBxQCOM(4524),
+        CompressedNV12QCOM(4525),
+        CompressedNV12YQCOM(4526),
+        CompressedNV12UVQCOM(4527),
+        CompressedP010QCOM(4528),
+        CompressedP010YQCOM(4529),
+        CompressedP010UVQCOM(4530),
+        CompressedTP10QCOM(4531),
+        CompressedTP10YQCOM(4532),
+        CompressedTP10UVQCOM(4533),
+        CompressedNV124RQCOM(4534),
+        CompressedNV124RYQCOM(4535),
+        CompressedNV124RUVQCOM(4536),
         Max(0x7fffffff);
 
         public final int value;
@@ -903,6 +933,7 @@ public class Spv {
         ShaderIndexAMDX(5073),
         SamplerHeapEXT(5122),
         ResourceHeapEXT(5123),
+        HitInstanceLevelAMDX(5190),
         ViewportMaskNV(5253),
         SecondaryPositionNV(5257),
         SecondaryViewportMaskNV(5258),
@@ -975,6 +1006,8 @@ public class Spv {
         HitLSSRadiiNV(5421),
         ClusterIDNV(5436),
         CullMaskKHR(6021),
+        DeviceBarrierExecutionValidINTEL(6186),
+        DeviceBarrierValidINTEL(6186),
         Max(0x7fffffff);
 
         public final int value;
@@ -1414,6 +1447,9 @@ public class Spv {
         TileShadingQCOM(4495),
         CooperativeMatrixConversionQCOM(4496),
         TextureBlockMatch2QCOM(4498),
+        BFloat16MulAddQCOM(4504),
+        SubgroupSizeQCOM(4506),
+        VectorImageOperationsQCOM(4509),
         MultipleWaitQueuesQCOM(4539),
         ImageGatherLinearQCOM(4543),
         ImageGatherExtendedModesQCOM(4544),
@@ -1436,6 +1472,8 @@ public class Spv {
         ConstantDataKHR(5146),
         PoisonFreezeKHR(5156),
         WeakLinkageAMD(5181),
+        RayTracingMultiLevelAccelerationStructureAMDX(5191),
+        RayQueryMultiLevelAccelerationStructureAMDX(5192),
         SampleMaskOverrideCoverageNV(5249),
         GeometryShaderPassthroughNV(5251),
         ShaderViewportIndexLayerEXT(5254),
@@ -1527,6 +1565,9 @@ public class Spv {
         CooperativeMatrixGetCoordinateEXT(5438),
         TensorAddressingNV(5439),
         CooperativeMatrixDecodeVectorNV(5447),
+        ShaderEarlyAndLateFragmentTestsEXT(5453),
+        CooperativeVectorEXT(5454),
+        CooperativeVectorTrainingEXT(5455),
         SubgroupShuffleINTEL(5568),
         SubgroupBufferBlockIOINTEL(5569),
         SubgroupImageBlockIOINTEL(5570),
@@ -1622,10 +1663,17 @@ public class Spv {
         FPGALatencyControlINTEL(6171),
         FPGAArgumentInterfacesALTERA(6174),
         FPGAArgumentInterfacesINTEL(6174),
+        DeviceBarrierINTEL(6185),
         GlobalVariableHostAccessINTEL(6187),
         GlobalVariableFPGADecorationsALTERA(6189),
         GlobalVariableFPGADecorationsINTEL(6189),
+        SubgroupBitcastShuffleINTEL(6207),
+        Float8MatrixMultiplyAccumulateINTEL(6209),
+        Float4MatrixMultiplyAccumulateINTEL(6210),
+        FloatConversionsFToFINTEL(6215),
+        FloatConversionsFToSINTEL(6216),
         SubgroupBufferPrefetchINTEL(6220),
+        BFloat16ArithmeticEXT(6226),
         Subgroup2DBlockIOINTEL(6228),
         Subgroup2DBlockTransformINTEL(6229),
         Subgroup2DBlockTransposeINTEL(6230),
@@ -1634,8 +1682,14 @@ public class Spv {
         UntypedVariableLengthArrayINTEL(6243),
         SpecConditionalINTEL(6245),
         FunctionVariantsINTEL(6246),
+        AtomicBFloat16AddINTEL(6255),
+        AtomicBFloat16MinMaxINTEL(6256),
         PredicatedIOINTEL(6257),
+        AtomicInt16CompareExchangeINTEL(6260),
+        Int16AtomicsINTEL(6261),
+        AtomicBFloat16LoadStoreINTEL(6262),
         RoundedDivideSqrtINTEL(6265),
+        PauseINTEL(6266),
         GroupUniformArithmeticKHR(6400),
         TensorFloat32RoundingINTEL(6425),
         MaskedGatherScatterINTEL(6427),
@@ -2072,6 +2126,12 @@ public class Spv {
         MatrixBPackedFloat16INTEL(11),
         MatrixAPackedBFloat16INTEL(12),
         MatrixBPackedBFloat16INTEL(13),
+        MatrixAPackedFloat8E4M3INTEL(14),
+        MatrixBPackedFloat8E4M3INTEL(15),
+        MatrixAPackedFloat8E5M2INTEL(16),
+        MatrixBPackedFloat8E5M2INTEL(17),
+        MatrixAPackedFloat4E2M1INTEL(18),
+        MatrixBPackedFloat4E2M1INTEL(19),
         Max(0x7fffffff);
 
         public final int value;
@@ -2096,7 +2156,13 @@ public class Spv {
         MatrixAPackedFloat16INTEL(0x00000400),
         MatrixBPackedFloat16INTEL(0x00000800),
         MatrixAPackedBFloat16INTEL(0x00001000),
-        MatrixBPackedBFloat16INTEL(0x00002000);
+        MatrixBPackedBFloat16INTEL(0x00002000),
+        MatrixAPackedFloat8E4M3INTEL(0x00004000),
+        MatrixBPackedFloat8E4M3INTEL(0x00008000),
+        MatrixAPackedFloat8E5M2INTEL(0x00010000),
+        MatrixBPackedFloat8E5M2INTEL(0x00020000),
+        MatrixAPackedFloat4E2M1INTEL(0x00040000),
+        MatrixBPackedFloat4E2M1INTEL(0x00080000);
 
         public final int value;
 
@@ -2148,9 +2214,13 @@ public class Spv {
     }
 
     public enum CooperativeVectorMatrixLayout {
+        RowMajorEXT(0),
         RowMajorNV(0),
+        ColumnMajorEXT(1),
         ColumnMajorNV(1),
+        InferencingOptimalEXT(2),
         InferencingOptimalNV(2),
+        TrainingOptimalEXT(3),
         TrainingOptimalNV(3),
         Max(0x7fffffff);
 
@@ -2162,20 +2232,35 @@ public class Spv {
     }
 
     public enum ComponentType {
+        Float16EXT(0),
         Float16NV(0),
+        Float32EXT(1),
         Float32NV(1),
+        Float64EXT(2),
         Float64NV(2),
+        SignedInt8EXT(3),
         SignedInt8NV(3),
+        SignedInt16EXT(4),
         SignedInt16NV(4),
+        SignedInt32EXT(5),
         SignedInt32NV(5),
+        SignedInt64EXT(6),
         SignedInt64NV(6),
+        UnsignedInt8EXT(7),
         UnsignedInt8NV(7),
+        UnsignedInt16EXT(8),
         UnsignedInt16NV(8),
+        UnsignedInt32EXT(9),
         UnsignedInt32NV(9),
+        UnsignedInt64EXT(10),
         UnsignedInt64NV(10),
+        SignedInt8PackedEXT(1000491000),
         SignedInt8PackedNV(1000491000),
+        UnsignedInt8PackedEXT(1000491001),
         UnsignedInt8PackedNV(1000491001),
+        FloatE4M3EXT(1000491002),
         FloatE4M3NV(1000491002),
+        FloatE5M2EXT(1000491003),
         FloatE5M2NV(1000491003),
         Max(0x7fffffff);
 
@@ -2196,6 +2281,20 @@ public class Spv {
         public final int value;
 
         GatherModes(int value) {
+            this.value = value;
+        }
+    }
+
+    public enum AccessShape {
+        AccessShape2x1QCOM(0),
+        AccessShape3x1QCOM(1),
+        AccessShape4x1QCOM(2),
+        AccessShape2x2QCOM(3),
+        Max(0x7fffffff);
+
+        public final int value;
+
+        AccessShape(int value) {
             this.value = value;
         }
     }
@@ -2620,6 +2719,9 @@ public class Spv {
         OpImageBlockMatchWindowSADQCOM(4501),
         OpImageBlockMatchGatherSSDQCOM(4502),
         OpImageBlockMatchGatherSADQCOM(4503),
+        OpBFloat16MulAddQCOM(4505),
+        OpImageVectorReadQCOM(4537),
+        OpImageVectorWriteQCOM(4538),
         OpCompositeConstructCoopMatQCOM(4540),
         OpCompositeExtractCoopMatQCOM(4541),
         OpExtractSubArrayQCOM(4542),
@@ -2655,6 +2757,15 @@ public class Spv {
         OpSpecConstantDataKHR(5148),
         OpPoisonKHR(5158),
         OpFreezeKHR(5159),
+        OpGetInstanceCustomIndexAtLevelAMDX(5193),
+        OpGetInstanceIdAtLevelAMDX(5194),
+        OpGetObjectToWorldAtLevelAMDX(5195),
+        OpGetWorldToObjectAtLevelAMDX(5196),
+        OpRayQueryGetIntersectionInstanceLevelAMDX(5197),
+        OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX(5198),
+        OpRayQueryGetIntersectionInstanceIdAtLevelAMDX(5199),
+        OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX(5200),
+        OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX(5201),
         OpHitObjectRecordHitMotionNV(5249),
         OpHitObjectRecordHitWithIndexMotionNV(5250),
         OpHitObjectRecordMissMotionNV(5251),
@@ -2785,6 +2896,7 @@ public class Spv {
         OpIsHelperInvocationEXT(5381),
         OpTensorViewSetClipNV(5382),
         OpTensorLayoutSetBlockSizeNV(5384),
+        OpTypeCooperativeVectorMatrixEXT(5387),
         OpCooperativeMatrixTransposeNV(5390),
         OpConvertUToImageNV(5391),
         OpConvertUToSamplerNV(5392),
@@ -2807,6 +2919,11 @@ public class Spv {
         OpHitObjectIsLSSHitNV(5437),
         OpRayQueryIsSphereHitNV(5438),
         OpRayQueryIsLSSHitNV(5439),
+        OpCooperativeVectorMatrixLoadEXT(5450),
+        OpCooperativeVectorMatrixMulEXT(5451),
+        OpCooperativeVectorMatrixMulAddEXT(5452),
+        OpCooperativeVectorOuterProductEXT(5453),
+        OpCooperativeVectorMatrixAccumulateEXT(5454),
         OpSubgroupShuffleINTEL(5571),
         OpSubgroupShuffleDownINTEL(5572),
         OpSubgroupShuffleUpINTEL(5573),
@@ -3100,6 +3217,9 @@ public class Spv {
         OpTaskSequenceReleaseINTEL(6166),
         OpTypeTaskSequenceALTERA(6199),
         OpTypeTaskSequenceINTEL(6199),
+        OpSubgroupBitcastShuffleINTEL(6208),
+        OpStochasticRoundFToFINTEL(6217),
+        OpClampStochasticRoundFToSINTEL(6219),
         OpSubgroupBlockPrefetchINTEL(6221),
         OpSubgroup2DBlockLoadINTEL(6231),
         OpSubgroup2DBlockLoadTransformINTEL(6232),
@@ -3118,6 +3238,7 @@ public class Spv {
         OpConditionalCopyObjectINTEL(6254),
         OpPredicatedLoadINTEL(6258),
         OpPredicatedStoreINTEL(6259),
+        OpPauseINTEL(6267),
         OpGroupIMulKHR(6401),
         OpGroupFMulKHR(6402),
         OpGroupBitwiseAndKHR(6403),
@@ -3126,6 +3247,7 @@ public class Spv {
         OpGroupLogicalAndKHR(6406),
         OpGroupLogicalOrKHR(6407),
         OpGroupLogicalXorKHR(6408),
+        OpClampConvertFToSINTEL(6424),
         OpRoundFToTF32INTEL(6426),
         OpMaskedGatherINTEL(6428),
         OpMaskedScatterINTEL(6429),
